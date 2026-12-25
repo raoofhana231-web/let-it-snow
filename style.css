@@ -1,0 +1,235 @@
+:root {
+  overflow: hidden;
+  color-scheme: dark;
+  font:
+    15px -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  color: #eeeeec;
+  background: #191919;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  position: relative;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+canvas {
+  display: block;
+  pointer-events: none;
+}
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+main {
+  position: relative;
+  width: min(745px, calc(100% - 36px));
+  margin-top: clamp(36px, 9vh, 100px);
+}
+.arena {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 10px);
+  height: 268px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  z-index: 1;
+}
+#field {
+  position: absolute;
+  bottom: -70px;
+  left: -90px;
+  width: calc(100% + 180px);
+  height: 440px;
+}
+form {
+  border: 1px solid #454545;
+  border-radius: 20px;
+  background: #2e2e2e;
+  padding: 24px 15px 13px;
+  box-shadow: 0 6px 18px #0002;
+  transition: border-color 0.16s;
+}
+form:focus-within,
+form.over {
+  border-color: #757575;
+}
+.draft,
+.actions,
+button {
+  display: flex;
+  align-items: center;
+}
+.draft {
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 5px;
+}
+input,
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: transparent;
+}
+#prompt {
+  font-size: 17px;
+  flex: 1;
+  min-width: 0;
+  outline: none;
+  padding: 0;
+}
+#prompt::placeholder {
+  color: #adadad;
+  opacity: 1;
+}
+.actions {
+  margin-top: 19px;
+  gap: 4px;
+  font-size: 14px;
+}
+button {
+  padding: 0;
+  min-width: 38px;
+  height: 38px;
+  justify-content: center;
+  border-radius: 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background 0.14s,
+    transform 0.14s;
+}
+button:focus-visible {
+  outline: 2px solid #8fbcf5;
+  outline-offset: 2px;
+}
+button:hover {
+  background: #ffffff12;
+}
+button:active {
+  transform: scale(0.92);
+}
+button:disabled {
+  opacity: 0.5;
+}
+button svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#snow {
+  gap: 7px;
+  padding: 0 9px;
+  color: #dfdfdf;
+}
+#snow svg {
+  width: 17px;
+  height: 17px;
+}
+#sound[aria-pressed="false"] .off,
+#sound[aria-pressed="true"] .on {
+  display: none;
+}
+.handle {
+  margin-left: auto;
+  margin-right: 10px;
+  color: #dbdbd8;
+  white-space: nowrap;
+}
+#send {
+  background: #4a86d8;
+  color: white;
+  min-width: 36px;
+  height: 36px;
+}
+#send:hover {
+  background: #3d78c9;
+}
+#send svg {
+  stroke-width: 2.2;
+}
+#preview {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+}
+#preview canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+}
+#preview::after {
+  content: "×";
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  line-height: 17px;
+  width: 17px;
+  border-radius: 50%;
+  background: #171717;
+  color: #fff;
+}
+output {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 470px) {
+  main {
+    width: calc(100% - 24px);
+  }
+  form {
+    padding: 19px 10px 10px;
+  }
+  #prompt {
+    font-size: 16px;
+  }
+  #snow span {
+    display: none;
+  }
+  .actions {
+    gap: 1px;
+    margin-top: 13px;
+  }
+  .handle {
+    font-size: 13px;
+  }
+}
+@media (max-width: 340px) {
+  .handle {
+    display: none;
+  }
+  #send {
+    margin-left: auto;
+  }
+}
+@media (max-height: 460px) {
+  main {
+    margin-top: min(38vh, 140px);
+  }
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#191919" />
+    <meta name="author" content="x.com/thespiderdev" />
+    <title>Let It Snow | Coding Stella</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <main>
+      <div class="arena" id="arena">
+        <canvas
+          id="field"
+          aria-label="Drag through the snow to roll a ball. Stack two to build a snowman, add a third for a scarf and a fourth to collapse the stack. Hold a snowman to throw."
+        ></canvas>
+      </div>
+      <form aria-label="Snow playground" autocomplete="off">
+        <div class="draft">
+          <input
+            hidden
+            type="file"
+            accept="image/png,image/jpeg,image/webp,image/gif,image/avif"
+            id="file"
+          />
+          <button
+            type="button"
+            id="preview"
+            aria-label="Remove image"
+            title="Remove image"
+            hidden
+          >
+            <canvas width="96" height="96"></canvas>
+          </button>
+          <input
+            id="prompt"
+            type="text"
+            aria-label="Type a move"
+            placeholder="Drag in the snow or type a move…"
+            maxlength="120"
+          />
+        </div>
+        <div class="actions">
+          <button
+            type="button"
+            id="add"
+            title="Add a snowball"
+            aria-label="Add a snowball"
+          >
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></svg>
+          </button>
+          <button
+            type="button"
+            id="attach"
+            title="Attach image"
+            aria-label="Attach image"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="m20 11-8.5 8.5a5.66 5.66 0 0 1-8-8L12.6 2.4a3.9 3.9 0 0 1 5.5 5.5l-9.2 9.2a2 2 0 0 1-2.8-2.8L14 6.4"
+              />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="snow"
+            title="Make it snow"
+            aria-label="Make it snow"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07 19.07 4.93M9 3l3 3 3-3M9 21l3-3 3 3M3 9l3 3-3 3M21 9l-3 3 3 3"
+              />
+            </svg>
+            <span>Make it snow</span>
+          </button>
+          <button
+            type="button"
+            id="sound"
+            title="Mute sound"
+            aria-label="Mute sound"
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M11 5 6 9H3v6h3l5 4z" />
+              <path class="on" d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12" />
+              <path class="off" d="m16 9 6 6M22 9l-6 6" />
+            </svg>
+          </button>
+          <span class="handle">@coding.stella</span>
+          <button id="send" aria-label="Send move" title="Send move">
+            <svg viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 5v14" /></svg>
+          </button>
+        </div>
+        <output aria-live="polite"></output>
+      </form>
+    </main>
+  </body>
+</html>
